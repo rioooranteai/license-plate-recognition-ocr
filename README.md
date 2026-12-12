@@ -60,7 +60,7 @@ graph LR
 - **CLAHE Enhancement**: Contrast-limited adaptive histogram equalization
 
 ### OCR Integration
-- **PaddleOCR**: Primary OCR engine (100% confidence on clean images)
+- **PaddleOCR**: Primary OCR engine
 - **EasyOCR**: Backup OCR engine with multi-language support
 - **Confidence Scoring**: Quantitative evaluation of recognition quality
 
@@ -145,7 +145,7 @@ ocr = PaddleOCR(use_angle_cls=True, lang='en')
 result = ocr.ocr(image, cls=True)
 ```
 
-**Performance**: 100% confidence on clean deskewed images
+**Example**: confidence 1.00 on the sample plate after deskewing
 
 #### EasyOCR (Backup)
 - **Language**: English
@@ -156,13 +156,15 @@ reader = easyocr.Reader(['en'])
 result = reader.readtext(image)
 ```
 
-**Performance**: 99.7% confidence on original images, 66-77% on processed
+**Example**: confidence 0.997 on the deskewed sample plate, 0.66–0.78 after denoising or binarization
 
 ---
 
 ## 📊 Results
 
-### OCR Performance Comparison
+### OCR Confidence on a Sample Plate
+
+The numbers below are each engine's own confidence score on one sample image from the dataset. They are not accuracy over the full dataset.
 
 | Image Type | PaddleOCR Confidence | EasyOCR Confidence | Detected Text |
 |------------|---------------------|-------------------|---------------|
@@ -170,7 +172,7 @@ result = reader.readtext(image)
 | Denoised | **100%** | 66.4% | "1268" |
 | Binarized | **100%** | 77.8% | "1268" |
 
-**Key Finding**: PaddleOCR achieves perfect recognition across all preprocessing stages, while EasyOCR performs best on minimal preprocessing.
+**Observation**: On this sample, both engines read the plate correctly. PaddleOCR stayed confident at every preprocessing stage, while EasyOCR's confidence dropped after denoising and binarization. Measuring character-level accuracy over all 433 annotated images is the natural next step.
 
 ---
 
@@ -285,19 +287,6 @@ read_lisence(image)
 **Visualization**:
 - Matplotlib: Result visualization
 - PIL: Image loading and conversion
-
----
-
-## 📈 Evaluation Metrics
-
-### Success Criteria
-
-| Metric | Target | Achieved |
-|--------|--------|----------|
-| **OCR Accuracy** | >95% | ✅ 100% (PaddleOCR) |
-| **Processing Time** | <1s/image | ✅ ~750ms |
-| **Deskew Success** | >90% | ✅ 100% |
-| **Noise Reduction** | Visual QA | ✅ Pass |
 
 ---
 
